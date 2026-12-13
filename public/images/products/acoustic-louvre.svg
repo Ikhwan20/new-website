@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#F2F4F4"/>
+  <rect x="24" y="24" width="592" height="432" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="2"/>
+  <text x="44" y="56" font-family="monospace" font-size="13" font-weight="bold" fill="#0E3A40">SKU: NEW-AL-150 | ACOUSTIC WEATHER LOUVRE</text>
+  <!-- Outer Frame -->
+  <rect x="80" y="96" width="220" height="310" fill="#E4E4E7" stroke="#0E3A40" stroke-width="3"/>
+  <!-- Louvre Blades -->
+  <polygon points="96,125 284,125 284,148 96,162" fill="#A1A1AA" stroke="#0E3A40" stroke-width="1.5"/>
+  <polygon points="96,175 284,175 284,198 96,212" fill="#A1A1AA" stroke="#0E3A40" stroke-width="1.5"/>
+  <polygon points="96,225 284,225 284,248 96,262" fill="#A1A1AA" stroke="#0E3A40" stroke-width="1.5"/>
+  <polygon points="96,275 284,275 284,298 96,312" fill="#A1A1AA" stroke="#0E3A40" stroke-width="1.5"/>
+  <polygon points="96,325 284,325 284,348 96,362" fill="#A1A1AA" stroke="#0E3A40" stroke-width="1.5"/>
+  <!-- Cross Section -->
+  <text x="360" y="106" font-family="monospace" font-size="12" font-weight="bold" fill="#0E3A40">BLADE PROFILE (150mm)</text>
+  <rect x="370" y="126" width="120" height="260" fill="#FAFAFA" stroke="#0E3A40" stroke-width="2"/>
+  <path d="M380 155 L475 185 L475 205 L380 175 Z" fill="#FDE68A" stroke="#0E3A40" stroke-width="1.5"/>
+  <path d="M380 225 L475 255 L475 275 L380 245 Z" fill="#FDE68A" stroke="#0E3A40" stroke-width="1.5"/>
+  <path d="M380 295 L475 325 L475 345 L380 315 Z" fill="#FDE68A" stroke="#0E3A40" stroke-width="1.5"/>
+  <line x1="488" y1="126" x2="488" y2="386" stroke="#0F766E" stroke-width="3" stroke-dasharray="4 4"/>
+  <text x="502" y="190" font-family="sans-serif" font-size="11" fill="#0E3A40">Aerodynamic</text>
+  <text x="502" y="205" font-family="sans-serif" font-size="11" fill="#0E3A40">Acoustic Blade</text>
+  <text x="502" y="270" font-family="sans-serif" font-size="11" fill="#0F766E">Rear Bird Mesh</text>
+</svg>

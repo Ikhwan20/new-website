@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#F2F4F4"/>
+  <rect x="24" y="24" width="592" height="432" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="2"/>
+  <text x="44" y="56" font-family="monospace" font-size="13" font-weight="bold" fill="#0E3A40">MOUNTING DETAIL | Z-CLIP &amp; TOP-HAT CHANNEL</text>
+  <!-- Concrete wall -->
+  <rect x="90" y="96" width="80" height="310" fill="#D4D4D8" stroke="#71717A" stroke-width="2"/>
+  <text x="102" y="250" font-family="monospace" font-size="12" fill="#134E4A">WALL</text>
+  <!-- Z-Clip -->
+  <path d="M170 140 H200 V175 H225" stroke="#0F766E" stroke-width="6" fill="none"/>
+  <path d="M170 320 H200 V355 H225" stroke="#0F766E" stroke-width="6" fill="none"/>
+  <!-- Panel -->
+  <rect x="225" y="105" width="76" height="290" fill="#FEF3C7" stroke="#0E3A40" stroke-width="2"/>
+  <rect x="285" y="105" width="16" height="290" fill="#0E3A40"/>
+  <text x="340" y="158" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0E3A40">Heavy-Duty Z-Clip Bracket</text>
+  <text x="340" y="178" font-family="sans-serif" font-size="12" fill="#52525B">Anchored to brick, concrete, or steel stud wall.</text>
+  <text x="340" y="240" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0E3A40">Optional 25mm Air Cavity</text>
+  <text x="340" y="260" font-family="sans-serif" font-size="12" fill="#52525B">Improves low-frequency absorption at 125–250 Hz.</text>
+</svg>

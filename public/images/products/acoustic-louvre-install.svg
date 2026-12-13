@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#F2F4F4"/>
+  <rect x="24" y="24" width="592" height="432" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="2"/>
+  <text x="44" y="56" font-family="monospace" font-size="13" font-weight="bold" fill="#0E3A40">OPENING INSTALLATION | FLANGED LOUVRE BANK</text>
+  <rect x="80" y="110" width="480" height="270" fill="#E4E4E7" stroke="#71717A" stroke-width="2"/>
+  <rect x="130" y="140" width="380" height="210" fill="#FFFFFF" stroke="#0E3A40" stroke-width="3"/>
+  <line x1="320" y1="140" x2="320" y2="350" stroke="#0E3A40" stroke-width="3"/>
+  <text x="175" y="248" font-family="monospace" font-size="12" fill="#0E3A40">MODULE A</text>
+  <text x="370" y="248" font-family="monospace" font-size="12" fill="#0E3A40">MODULE B</text>
+  <text x="130" y="408" font-family="sans-serif" font-size="12" fill="#52525B">Supplied in modular banks with perimeter flange &amp; EPDM seal for large M&amp;E openings.</text>
+</svg>
