@@ -46,7 +46,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   )}&sku=${encodeURIComponent(product.sku)}`;
 
   return (
-    <div className="bg-white pb-20 md:pb-0">
+    <div className="bg-white pb-24 md:pb-0">
       {/* Print-Only Corporate Spec Sheet Header */}
       <div className="hidden print:block border-b-2 border-[#0e3a40] pb-3 mb-4">
         <div className="flex items-baseline justify-between">
@@ -163,11 +163,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               pending final client test certificates.
             </p>
             <div className="mt-4 overflow-hidden border border-zinc-300">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead className="bg-[#f2f4f4] text-xs uppercase tracking-wider text-[#0e3a40]">
+              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                <thead className="bg-[#f2f4f4] text-[11px] sm:text-xs uppercase tracking-wider text-[#0e3a40]">
                   <tr className="border-b border-zinc-300">
-                    <th className="w-2/5 px-4 py-3 font-bold">Parameter</th>
-                    <th className="w-3/5 px-4 py-3 font-bold">Specification</th>
+                    <th className="w-2/5 px-3 py-2.5 sm:px-4 sm:py-3 font-bold">Parameter</th>
+                    <th className="w-3/5 px-3 py-2.5 sm:px-4 sm:py-3 font-bold">Specification</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-200">
@@ -176,10 +176,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       key={row.parameter}
                       className={idx % 2 === 0 ? "bg-white" : "bg-zinc-50"}
                     >
-                      <td className="px-4 py-3 font-medium text-zinc-700 align-top">
+                      <td className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium text-zinc-700 align-top">
                         {row.parameter}
                       </td>
-                      <td className="px-4 py-3 font-semibold text-zinc-900 tabular-nums align-top">
+                      <td className="px-3 py-2.5 sm:px-4 sm:py-3 font-semibold text-zinc-900 tabular-nums align-top">
                         {row.specification}
                       </td>
                     </tr>
@@ -293,18 +293,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </div>
 
       {/* Mobile Sticky Bottom Bar */}
-      <div className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-zinc-300 bg-white p-3 md:hidden">
+      <div className="no-print fixed inset-x-0 bottom-0 z-30 border-t-2 border-[#0e3a40] bg-white p-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
         <div className="flex items-center gap-2.5">
           <a
             href={product.datasheetPath}
             download
-            className="flex-1 border border-zinc-400 bg-white py-2.5 text-center text-xs font-semibold text-[#0e3a40]"
+            className="flex-1 border border-zinc-400 bg-white py-3 text-center text-xs font-semibold text-[#0e3a40]"
           >
             Download PDF
           </a>
           <Link
             href={rfqHref}
-            className="flex-1 bg-[#0f766e] py-2.5 text-center text-xs font-semibold text-white"
+            className="flex-1 bg-[#0f766e] py-3 text-center text-xs font-semibold text-white"
           >
             Request Quote
           </Link>

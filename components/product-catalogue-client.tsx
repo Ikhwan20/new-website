@@ -337,7 +337,7 @@ export function ProductCatalogueClient() {
                       alt={product.images[0].alt}
                       width={640}
                       height={480}
-                      className={`h-56 w-full ${
+                      className={`h-48 sm:h-56 w-full ${
                         isSvg ? "object-contain p-3" : "object-cover"
                       }`}
                     />
@@ -397,7 +397,7 @@ export function ProductCatalogueClient() {
                 <div className="border-t border-zinc-200 bg-[#f2f4f4] p-3.5 grid grid-cols-2 gap-2.5">
                   <Link
                     href={`/products/${product.slug}`}
-                    className="border border-zinc-400 bg-white px-3 py-2 text-center text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100"
+                    className="border border-zinc-400 bg-white px-3 py-2.5 text-center text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100"
                   >
                     View Specs
                   </Link>
@@ -405,7 +405,7 @@ export function ProductCatalogueClient() {
                     href={`/rfq?product=${encodeURIComponent(
                       product.name
                     )}&sku=${encodeURIComponent(product.sku)}`}
-                    className="bg-[#0f766e] px-3 py-2 text-center text-xs font-semibold text-white hover:bg-[#115e59]"
+                    className="bg-[#0f766e] px-3 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#115e59]"
                   >
                     Enquire
                   </Link>

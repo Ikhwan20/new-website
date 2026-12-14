@@ -34,118 +34,132 @@ const APPLICATION_MATRIX = [
   },
 ];
 
-const CAPABILITY_ROWS = [
+const DELIVERY_WORKFLOW = [
   {
-    no: "01",
-    title: "Acoustic Engineering & Sizing",
+    step: "STEP 01",
+    title: "Spec & Site Review",
     detail:
-      "Reverberation reduction, insertion loss sizing, and DOE boundary noise mitigation for M&E plant rooms and factories.",
+      "Review acoustic dB(A) or NRC targets, site measurements, and M&E tender drawings.",
   },
   {
-    no: "02",
-    title: "In-House Sheet Metal Fabrication",
+    step: "STEP 02",
+    title: "CAD Shop Drawing",
     detail:
-      "CNC punching, shearing, press-brake bending, and MIG/TIG welding across mild steel, galvanized steel, aluminium, and stainless steel.",
+      "Prepare panel layouts, louvre sizing, and structural mounting details for approval.",
   },
   {
-    no: "03",
-    title: "Shop Drawings & Tender Datasheets",
+    step: "STEP 03",
+    title: "Butterworth Fabrication",
     detail:
-      "Un-gated PDF technical datasheets, CAD mounting details, and consultant submission packages ready for fast approval.",
+      "CNC punching, bending, welding, mineral wool assembly, and epoxy powder coating.",
   },
   {
-    no: "04",
-    title: "Northern Corridor Site Measurement & Supply",
+    step: "STEP 04",
+    title: "Delivery & Fit-Out",
     detail:
-      "Direct Butterworth fabrication serving Penang, Kedah, Perak, and nationwide project delivery across Peninsular Malaysia.",
+      "On-site installation across the Northern Corridor or coordinated Peninsular delivery.",
   },
 ];
 
 export default function HomePage() {
   return (
     <div className="bg-white">
-      {/* 1. Architectural 50/50 Split Hero */}
-      <section className="border-b border-teal-950 bg-[#0e3a40] text-white">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left 6 Columns: Solid High-Contrast Editorial Copy */}
-            <div className="lg:col-span-6 px-4 py-12 sm:px-6 lg:py-16 lg:pr-10 flex flex-col justify-center">
-              <div className="border-l-4 border-[#b45309] pl-4">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#5eead4]">
-                  Butterworth, Pulau Pinang &bull; SSM {COMPANY_INFO.ssmNumber}
-                </p>
-                <h1 className="mt-2 text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-[40px] lg:leading-[1.1]">
-                  Industrial Acoustic Systems &amp; Engineering Fabrication
-                </h1>
-              </div>
+      {/* 1. Full-Bleed Background Image Hero with High-Contrast Petrol Teal Scrim */}
+      <section className="relative overflow-hidden border-b border-teal-950 bg-[#0e3a40] text-white">
+        <Image
+          src="/images/hero-workshop.jpg"
+          alt="Industrial manufacturing hall with perforated steel acoustic wall panels"
+          fill
+          priority
+          className="object-cover object-center"
+        />
+        {/* Monochromatic Petrol Teal legibility scrim keeping workshop photo visible on right */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#0e3a40]/85 lg:bg-[linear-gradient(90deg,rgba(14,58,64,0.94)_0%,rgba(14,58,64,0.82)_50%,rgba(14,58,64,0.40)_100%)]"
+        />
 
-              <p className="mt-5 text-base leading-relaxed text-zinc-200">
-                Direct manufacturer and fabricator of modular perforated acoustic
-                panels, weatherproof acoustic louvres, ceiling baffles, and custom
-                steel machine enclosures for factories, M&amp;E plant rooms, and
-                contractors across Malaysia.
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="py-10 sm:py-14 lg:py-20 max-w-2xl">
+            <div className="border-l-4 border-[#b45309] pl-3.5 sm:pl-4">
+              <p className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#5eead4]">
+                Butterworth, Pulau Pinang &bull; SSM {COMPANY_INFO.ssmNumber}
               </p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href="/products?category=acoustic"
-                  className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#0f766e] px-5 py-3 text-sm font-semibold text-white hover:bg-[#115e59] transition-colors"
-                >
-                  <span>Browse Acoustic Catalogue</span>
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/rfq"
-                  className="inline-flex items-center justify-center rounded-[2px] border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-[#0e3a40] hover:bg-zinc-100 transition-colors"
-                >
-                  Request a Quote (RFQ)
-                </Link>
-              </div>
+              <h1 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-[42px] lg:leading-[1.1]">
+                {COMPANY_INFO.name}: Acoustic Systems &amp; Industrial Fabrication
+              </h1>
             </div>
 
-            {/* Right 6 Columns: Unobstructed Industrial Workshop Photography */}
-            <div className="relative min-h-[260px] sm:min-h-[320px] lg:col-span-6 lg:min-h-[430px] border-t border-teal-900 lg:border-t-0 lg:border-l">
-              <Image
-                src="/images/hero-workshop.jpg"
-                alt="Industrial manufacturing hall with perforated steel acoustic wall panels"
-                fill
-                priority
-                className="object-cover object-center"
-              />
-              <div className="absolute bottom-0 right-0 bg-[#09282c]/90 px-3 py-1.5 font-mono text-[11px] text-teal-100">
-                Perforated Acoustic Wall System &amp; CNC Workshop
-              </div>
+            <p className="mt-4 sm:mt-5 text-sm sm:text-base leading-relaxed text-zinc-100">
+              An engineering-driven manufacturer in Butterworth, Penang
+              delivering practical noise control systems, custom steel
+              fabrications, and mechanical solutions for industrial plants,
+              M&amp;E contractors, and commercial facilities across Malaysia.
+            </p>
+
+            <div className="mt-6 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+              <Link
+                href="/products?category=acoustic"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] bg-[#0f766e] px-5 py-3 text-sm font-semibold text-white hover:bg-[#115e59] transition-colors"
+              >
+                <span>Acoustic Products</span>
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/products?category=fabrication"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-zinc-200 bg-white px-5 py-3 text-sm font-semibold text-[#0e3a40] hover:bg-zinc-100 transition-colors"
+              >
+                <span>Industrial Fabrication</span>
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-teal-100">
+              <Link
+                href="/rfq"
+                className="font-semibold text-[#5eead4] hover:underline"
+              >
+                Need a tender quote? Submit RFQ &rarr;
+              </Link>
+              <Link
+                href="/capabilities"
+                className="text-zinc-200 hover:text-white hover:underline"
+              >
+                Company Profile &amp; Capabilities
+              </Link>
             </div>
           </div>
+        </div>
 
-          {/* Flush Bottom Engineering Spec Strip */}
-          <div className="grid grid-cols-2 border-t border-teal-900 bg-[#09282c] lg:grid-cols-4">
-            <div className="border-b border-r border-zinc-700 px-4 py-3.5 lg:border-b-0">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+        {/* Flush Full-Width Bottom Engineering Spec Strip */}
+        <div className="relative border-t border-teal-900 bg-[#09282c]/95">
+          <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4">
+            <div className="border-b border-r border-zinc-700/80 px-4 py-3 lg:border-b-0">
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-400">
                 Acoustic Line
               </p>
               <p className="mt-0.5 text-xs sm:text-sm font-semibold text-white">
                 Panels, Louvres &amp; Baffles
               </p>
             </div>
-            <div className="border-b border-zinc-700 px-4 py-3.5 lg:border-b-0 lg:border-r">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+            <div className="border-b border-zinc-700/80 px-4 py-3 lg:border-b-0 lg:border-r">
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-400">
                 Typical Absorption
               </p>
               <p className="mt-0.5 font-mono text-xs sm:text-sm font-semibold text-[#5eead4] tabular-nums">
                 NRC [0.85 – 0.90]
               </p>
             </div>
-            <div className="border-r border-zinc-700 px-4 py-3.5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+            <div className="border-r border-zinc-700/80 px-4 py-3">
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-400">
                 Workshop Base
               </p>
               <p className="mt-0.5 text-xs sm:text-sm font-semibold text-white">
                 Bagan Dalam, Butterworth
               </p>
             </div>
-            <div className="px-4 py-3.5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+            <div className="px-4 py-3">
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-400">
                 RFQ Turnaround
               </p>
               <p className="mt-0.5 text-xs sm:text-sm font-semibold text-white">
@@ -156,10 +170,117 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1.5 Corporate Credentials & Sectors Strip */}
+      {/* 1.5 Company Profile & Core Divisions */}
       <section className="border-b border-zinc-300 bg-[#f2f4f4]">
-        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-zinc-700">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+            {/* Company Profile Overview */}
+            <div className="lg:col-span-5">
+              <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#b45309]">
+                Company Profile
+              </p>
+              <h2 className="mt-1 text-2xl font-bold tracking-[-0.02em] text-zinc-900">
+                Practical Engineering Built for Industrial Reliability
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-700">
+                {COMPANY_INFO.name} (SSM: {COMPANY_INFO.ssmNumber}) is a
+                Butterworth-based engineering company specializing in industrial
+                noise control, custom sheet metal fabrication, mechanical
+                housings, and site-ready acoustic integration.
+              </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-zinc-700">
+                We work directly with factory engineers, M&amp;E consultants,
+                and project contractors—combining acoustic sizing with in-house
+                steel fabrication to deliver durable, specification-compliant
+                systems.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs">
+                <Link
+                  href="/capabilities"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#0e3a40] hover:text-[#0f766e] hover:underline"
+                >
+                  <span>Read Full Profile &amp; Track Record</span>
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Two Direct Division Entry Cards */}
+            <div className="lg:col-span-7 grid grid-cols-1 gap-px border border-zinc-300 bg-zinc-300 sm:grid-cols-2">
+              <div className="flex flex-col justify-between bg-white p-5">
+                <div>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
+                    Division 01 / Noise Control
+                  </span>
+                  <h3 className="mt-1.5 text-lg font-bold text-zinc-900">
+                    Acoustic Products
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-600">
+                    Perforated galvanized steel acoustic wall panels,
+                    weatherproof intake/exhaust acoustic louvres, and suspended
+                    high-bay ceiling baffles.
+                  </p>
+                  <ul className="mt-3 space-y-1 text-xs text-zinc-700">
+                    <li className="flex items-center gap-1.5">
+                      <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
+                      <span>NRC up to [0.90] (ASTM C423)</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
+                      <span>BS 476 Class 0 fire-rated mineral wool</span>
+                    </li>
+                  </ul>
+                </div>
+                <div className="mt-5">
+                  <Link
+                    href="/products?category=acoustic"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#0f766e] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#115e59] transition-colors"
+                  >
+                    <span>Explore Acoustic Products</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between bg-white p-5">
+                <div>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b45309]">
+                    Division 02 / Steel &amp; Enclosures
+                  </span>
+                  <h3 className="mt-1.5 text-lg font-bold text-zinc-900">
+                    Industrial Fabrication
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-600">
+                    Custom-built acoustic generator canopies, compressor
+                    housings, duct silencers, and CNC-punched or welded sheet
+                    metal components.
+                  </p>
+                  <ul className="mt-3 space-y-1 text-xs text-zinc-700">
+                    <li className="flex items-center gap-1.5">
+                      <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
+                      <span>Mild steel, GI, Aluminium &amp; Stainless Steel</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
+                      <span>Custom CAD shop drawings &amp; powder coat</span>
+                    </li>
+                  </ul>
+                </div>
+                <div className="mt-5">
+                  <Link
+                    href="/products?category=fabrication"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#0e3a40] bg-white px-4 py-2.5 text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100 transition-colors"
+                  >
+                    <span>Explore Fabrication Line</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Industries Served Strip */}
+          <div className="mt-8 border-t border-zinc-300 pt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-zinc-700">
             <span className="font-mono font-semibold uppercase tracking-wider text-[#0e3a40]">
               Industries Served:
             </span>
@@ -177,13 +298,13 @@ export default function HomePage() {
       </section>
 
       {/* 2. Core Product Lines — Architectural 2x2 Hairline Spec Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="flex flex-col gap-3 border-b-2 border-[#0e3a40] pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:py-16">
+        <div className="flex flex-col gap-2 sm:gap-3 border-b-2 border-[#0e3a40] pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#0f766e]">
               Product Catalogue (Sample Lineup)
             </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-3xl">
+            <h2 className="mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-3xl">
               Acoustic &amp; Industrial Fabrication Systems
             </h2>
           </div>
@@ -213,7 +334,7 @@ export default function HomePage() {
                   alt={product.images[0].alt}
                   width={640}
                   height={480}
-                  className="h-52 w-full object-cover sm:h-full"
+                  className="h-44 w-full object-cover sm:h-full"
                 />
                 <span className="absolute left-0 top-0 bg-[#0e3a40] px-2.5 py-1 font-mono text-[11px] font-semibold text-white tabular-nums">
                   {product.sku}
@@ -221,7 +342,7 @@ export default function HomePage() {
               </Link>
 
               {/* Technical Summary Column */}
-              <div className="flex flex-1 flex-col justify-between p-5">
+              <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
@@ -274,7 +395,7 @@ export default function HomePage() {
                 <div className="mt-4 grid grid-cols-2 gap-2.5">
                   <Link
                     href={`/products/${product.slug}`}
-                    className="border border-[#0e3a40] bg-white px-3 py-2 text-center text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100 transition-colors"
+                    className="border border-[#0e3a40] bg-white px-3 py-2.5 text-center text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100 transition-colors"
                   >
                     View Specs
                   </Link>
@@ -282,7 +403,7 @@ export default function HomePage() {
                     href={`/rfq?product=${encodeURIComponent(
                       product.name
                     )}&sku=${encodeURIComponent(product.sku)}`}
-                    className="bg-[#0f766e] px-3 py-2 text-center text-xs font-semibold text-white hover:bg-[#115e59] transition-colors"
+                    className="bg-[#0f766e] px-3 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#115e59] transition-colors"
                   >
                     Enquire
                   </Link>
@@ -342,99 +463,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Asymmetric Workshop & Engineering Ledger */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-14">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Framed Industrial Proof + Butterworth Info */}
-          <div className="lg:col-span-5">
-            <div className="border border-zinc-300 bg-[#f2f4f4]">
-              <Image
-                src="/images/products/generator-enclosure.jpg"
-                alt="Custom steel acoustic enclosure fabricated for industrial generator yard"
-                width={640}
-                height={480}
-                className="h-64 w-full object-cover border-b border-zinc-300 sm:h-72"
-              />
-              <div className="p-5">
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#0e3a40]">
-                  Butterworth Workshop &bull; Pulau Pinang
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                  All acoustic cassettes, weather louvres, and custom machine
-                  housings are fabricated and inspected at our Bagan Dalam
-                  workshop before site dispatch.
-                </p>
-                <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-zinc-300 pt-3 text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-zinc-800">
-                    <CheckIcon className="h-3.5 w-3.5 text-[#15803d]" />
-                    SSM: {COMPANY_INFO.ssmNumber}
-                  </span>
-                  <Link
-                    href="/capabilities"
-                    className="font-semibold text-[#0f766e] hover:underline"
-                  >
-                    Workshop Capabilities &rarr;
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Clean Numbered Engineering Ledger */}
-          <div className="lg:col-span-7">
+      {/* 4. 4-Step Order & Delivery Workflow + Coverage Strip */}
+      <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:py-14">
+        <div className="flex flex-col gap-2 sm:gap-3 border-b-2 border-[#0e3a40] pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
             <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#0f766e]">
-              Engineering &amp; Delivery Scope
+              Order &amp; Delivery Workflow
             </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900">
-              Built for Engineers, Consultants &amp; Site Contractors
+            <h2 className="mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl">
+              How Projects Move from Spec to Site
             </h2>
+          </div>
+          <Link
+            href="/capabilities"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0e3a40] hover:text-[#0f766e] hover:underline"
+          >
+            <span>Full Capabilities &amp; Track Record</span>
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
 
-            <div className="mt-5 divide-y divide-zinc-300 border-y border-zinc-300">
-              {CAPABILITY_ROWS.map((row) => (
-                <div
-                  key={row.no}
-                  className="flex flex-col gap-2 py-4 sm:flex-row sm:gap-5"
-                >
-                  <span className="font-mono text-sm font-bold text-[#0e3a40] tabular-nums shrink-0">
-                    /{row.no}
-                  </span>
-                  <div>
-                    <h3 className="text-base font-bold text-zinc-900">
-                      {row.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-zinc-600">
-                      {row.detail}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border border-zinc-300 bg-[#f2f4f4] p-4">
+        <div className="mt-6 grid grid-cols-1 gap-px border border-zinc-300 bg-zinc-300 sm:grid-cols-2 lg:grid-cols-4">
+          {DELIVERY_WORKFLOW.map((item) => (
+            <div
+              key={item.step}
+              className="flex flex-col justify-between bg-white p-4 sm:p-5"
+            >
               <div>
-                <p className="text-sm font-bold text-zinc-900">
-                  Have tender drawings, CAD files, or an existing invoice?
+                <span className="font-mono text-xs font-bold tracking-wider text-[#b45309]">
+                  {item.step}
+                </span>
+                <h3 className="mt-1.5 text-base font-bold text-zinc-900">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-zinc-600">
+                  {item.detail}
                 </p>
-                <p className="text-xs text-zinc-600">
-                  Upload PDF/DWG/Excel in our RFQ form or settle issued invoices
-                  via Curlec FPX/Card.
-                </p>
-              </div>
-              <div className="flex shrink-0 gap-2.5">
-                <Link
-                  href="/pay"
-                  className="border border-[#0e3a40] bg-white px-3.5 py-2 text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100"
-                >
-                  Pay Invoice
-                </Link>
-                <Link
-                  href="/rfq"
-                  className="bg-[#0f766e] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115e59]"
-                >
-                  Submit RFQ
-                </Link>
               </div>
             </div>
+          ))}
+        </div>
+
+        <div className="border-x border-b border-zinc-300 bg-[#f2f4f4] px-4 py-3.5 sm:px-5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between text-xs">
+          <div className="text-zinc-700">
+            <span className="font-mono font-bold uppercase tracking-wider text-[#0e3a40]">
+              Coverage:{" "}
+            </span>
+            <span>
+              Pulau Pinang (Butterworth, Perai, Batu Kawan) &bull; Kedah &bull;
+              Perak &bull; Peninsular Malaysia
+            </span>
+          </div>
+          <div className="font-mono text-[11px] font-semibold text-[#0e3a40]">
+            Standards: [ASTM C423] &bull; [ISO 354] &bull; [BS 476 Class 0]
           </div>
         </div>
       </section>

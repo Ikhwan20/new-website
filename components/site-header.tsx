@@ -50,8 +50,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 bg-white border-b border-zinc-300">
       {/* Light Mineral Utility Strip */}
       <div className="bg-[#f2f4f4] text-zinc-700 text-xs border-b border-zinc-200">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
-          <div className="flex items-center gap-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
+          <div className="flex w-full md:w-auto items-center justify-between md:justify-start gap-3 sm:gap-4">
             <span className="hidden md:inline font-mono text-[11px] tracking-wide text-zinc-600">
               SSM: {COMPANY_INFO.ssmNumber} &bull; BUTTERWORTH, PENANG
             </span>
@@ -69,22 +69,23 @@ export function SiteHeader() {
               className="inline-flex items-center gap-1.5 font-semibold text-[#0f766e] hover:underline transition-colors"
             >
               <MessageIcon className="h-3.5 w-3.5" />
-              <span>WhatsApp Engineering</span>
+              <span>WhatsApp</span>
+              <span className="hidden sm:inline">Engineering</span>
             </a>
           </div>
-          <div className="flex items-center gap-4">
+          {/* <div className="flex items-center gap-4">
             <Link
               href="/pay"
               className="font-semibold text-[#b45309] hover:underline transition-colors"
             >
               Invoice Settlement (Curlec)
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
 
       {/* Main White Navigation Row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:py-3.5 sm:px-6">
         <Link
           href="/"
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f766e]"
@@ -157,7 +158,7 @@ export function SiteHeader() {
               <Link
                 href="/products"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-[2px] px-3 py-2 text-sm font-semibold text-zinc-900 hover:bg-zinc-200"
+                className="block rounded-[2px] px-3 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-200"
               >
                 All Products Catalogue
               </Link>
@@ -167,7 +168,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-[2px] px-3 py-2 text-sm font-semibold text-zinc-900 hover:bg-zinc-200"
+                  className="block rounded-[2px] px-3 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-200"
                 >
                   {item.label}
                 </Link>
@@ -177,7 +178,7 @@ export function SiteHeader() {
               <Link
                 href="/pay"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-[2px] px-3 py-2 text-sm font-semibold text-[#b45309] hover:bg-zinc-200"
+                className="block rounded-[2px] px-3 py-2.5 text-sm font-semibold text-[#b45309] hover:bg-zinc-200"
               >
                 Invoice / Quotation Settlement (Curlec)
               </Link>

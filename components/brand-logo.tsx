@@ -8,7 +8,7 @@ export function BrandLogo({ variant = "light-bg" }: BrandLogoProps) {
   const isDarkBg = variant === "dark-bg";
 
   return (
-    <span className="inline-flex items-center gap-3">
+    <span className="inline-flex items-center gap-2.5 sm:gap-3">
       <svg
         width="36"
         height="36"
@@ -16,7 +16,7 @@ export function BrandLogo({ variant = "light-bg" }: BrandLogoProps) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="h-8 w-8 sm:h-9 sm:w-9 shrink-0"
       >
         <rect
           width="36"
@@ -34,14 +34,14 @@ export function BrandLogo({ variant = "light-bg" }: BrandLogoProps) {
 
       <span className="flex flex-col leading-tight">
         <span
-          className={`text-sm sm:text-base font-bold tracking-tight ${
+          className={`text-[13px] sm:text-base font-bold tracking-tight ${
             isDarkBg ? "text-white" : "text-[#0e3a40]"
           }`}
         >
           NORTH ENGINEERING WORKS
         </span>
         <span
-          className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${
+          className={`text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] ${
             isDarkBg ? "text-teal-200" : "text-zinc-600"
           }`}
         >

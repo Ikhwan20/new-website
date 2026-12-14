@@ -72,7 +72,7 @@ export function AreaCalculator({
         </span>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div>
           <label
             htmlFor="calc-width"
@@ -160,45 +160,45 @@ export function AreaCalculator({
       </div>
 
       {/* Results Ledger */}
-      <div className="mt-4 grid grid-cols-1 gap-px border border-zinc-300 bg-zinc-300 sm:grid-cols-3">
-        <div className="bg-white px-4 py-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+      <div className="mt-4 grid grid-cols-2 gap-px border border-zinc-300 bg-zinc-300 sm:grid-cols-3">
+        <div className="bg-white px-3.5 py-3 sm:px-4">
+          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
             Net Coverage Area
           </p>
-          <p className="mt-0.5 font-mono text-lg font-bold text-zinc-900 tabular-nums">
+          <p className="mt-0.5 font-mono text-base sm:text-lg font-bold text-zinc-900 tabular-nums">
             {netArea.toFixed(1)} m&sup2;
           </p>
         </div>
-        <div className="bg-white px-4 py-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="bg-white px-3.5 py-3 sm:px-4">
+          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            Approx. Weight [Est.]
+          </p>
+          <p className="mt-0.5 font-mono text-base sm:text-lg font-bold text-zinc-900 tabular-nums">
+            ~{estimatedWeightKg.toLocaleString("en-MY")} kg
+          </p>
+        </div>
+        <div className="col-span-2 sm:col-span-1 bg-white px-3.5 py-3 sm:px-4">
+          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
             Estimated Quantity
           </p>
-          <p className="mt-0.5 font-mono text-lg font-bold text-[#0f766e] tabular-nums">
+          <p className="mt-0.5 font-mono text-base sm:text-lg font-bold text-[#0f766e] tabular-nums">
             {config.unitCoverageSqm === 1
               ? `${adjustedArea.toFixed(1)} m²`
               : `${rawUnits} ${unitLabel}`}
           </p>
         </div>
-        <div className="bg-white px-4 py-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-            Approx. Weight [Est.]
-          </p>
-          <p className="mt-0.5 font-mono text-lg font-bold text-zinc-900 tabular-nums">
-            ~{estimatedWeightKg.toLocaleString("en-MY")} kg
-          </p>
-        </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p className="text-xs text-zinc-600">
           Estimate only — final module layout confirmed on CAD shop drawings.
         </p>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
           <button
             type="button"
             disabled={netArea <= 0}
             onClick={handleAddEstimate}
-            className="bg-[#0e3a40] px-4 py-2 text-xs font-semibold text-white hover:bg-[#134e4a] disabled:opacity-50"
+            className="w-full sm:w-auto bg-[#0e3a40] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#134e4a] disabled:opacity-50"
           >
             Add Estimated Qty to Quote List
           </button>

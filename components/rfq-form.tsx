@@ -353,7 +353,7 @@ export function RfqForm() {
           <button
             type="button"
             onClick={handleAddProductRow}
-            className="inline-flex items-center justify-center gap-1.5 border border-[#0e3a40] bg-[#0e3a40] px-4 py-2 text-xs font-semibold text-white hover:bg-[#134e4a]"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 border border-[#0e3a40] bg-[#0e3a40] px-4 py-2.5 sm:py-2 text-xs font-semibold text-white hover:bg-[#134e4a]"
           >
             <PlusIcon className="h-3.5 w-3.5" />
             <span>Add to Schedule</span>
@@ -404,7 +404,7 @@ export function RfqForm() {
                       updateQuoteItemField(item.sku, "quantity", e.target.value)
                     }
                     placeholder="e.g. 40 panels / 30 m²"
-                    className="mt-0.5 w-full border border-zinc-300 px-2.5 py-1.5 font-mono text-xs text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+                    className="mt-0.5 w-full border border-zinc-300 px-2.5 py-2 sm:py-1.5 font-mono text-sm sm:text-xs text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
                   />
                 </div>
 
@@ -423,7 +423,7 @@ export function RfqForm() {
                       updateQuoteItemField(item.sku, "notes", e.target.value)
                     }
                     placeholder="e.g. 50mm, RAL 7035"
-                    className="mt-0.5 w-full border border-zinc-300 px-2.5 py-1.5 text-xs text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+                    className="mt-0.5 w-full border border-zinc-300 px-2.5 py-2 sm:py-1.5 text-sm sm:text-xs text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
                   />
                 </div>
 

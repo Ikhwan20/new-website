@@ -6,8 +6,8 @@ import { BrandLogo } from "./brand-logo";
 export function SiteFooter() {
   return (
     <footer className="border-t-2 border-[#b45309] bg-[#09282c] text-zinc-200">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12">
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {/* Column 1: Corporate Identity */}
           <div>
             <BrandLogo variant="dark-bg" />
