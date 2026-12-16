@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { COMPANY_INFO } from "@/lib/company";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CopyAddressButton } from "@/components/copy-address-button";
 import {
   MailIcon,
   MapPinIcon,
@@ -139,14 +140,25 @@ export default function ContactPage() {
                     <span>{COMPANY_INFO.fullAddress}</span>
                   </p>
                 </div>
-                <a
-                  href={COMPANY_INFO.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 rounded bg-[#0e3a40] px-4 py-2 text-xs font-semibold text-white hover:bg-[#134e4a]"
-                >
-                  Open Google Maps
-                </a>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  <CopyAddressButton />
+                  <a
+                    href={COMPANY_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-[2px] bg-[#0e3a40] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#134e4a]"
+                  >
+                    Google Maps
+                  </a>
+                  <a
+                    href={COMPANY_INFO.wazeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-[2px] bg-[#0f766e] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#115e59]"
+                  >
+                    Open Waze
+                  </a>
+                </div>
               </div>
 
               <div className="mt-5 overflow-hidden rounded border border-zinc-300 bg-[#f2f4f4]">

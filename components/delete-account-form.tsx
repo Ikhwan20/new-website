@@ -67,7 +67,7 @@ export function DeleteAccountForm() {
           value={accountEmail}
           onChange={(e) => setAccountEmail(e.target.value)}
           placeholder="you@example.com"
-          className="mt-1 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+          className="mt-1 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
         />
       </div>
 
@@ -84,7 +84,7 @@ export function DeleteAccountForm() {
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="+601X-XXX XXXX"
-          className="mt-1 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 tabular-nums focus:border-[#0e3a40] focus:outline-none"
+          className="mt-1 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-base sm:text-sm text-zinc-900 tabular-nums focus:border-[#0e3a40] focus:outline-none"
         />
       </div>
 
@@ -99,7 +99,7 @@ export function DeleteAccountForm() {
           id="del-reason"
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          className="mt-1 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+          className="mt-1 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
         >
           <option value="No longer using AnglersHub">
             No longer using AnglersHub

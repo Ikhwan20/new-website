@@ -18,11 +18,12 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
     <div>
       <div className="border border-zinc-300 bg-[#f2f4f4] p-3">
         <Image
+          key={current.src}
           src={current.src}
           alt={current.alt}
           width={640}
           height={480}
-          className={`h-72 sm:h-80 w-full border border-zinc-200 bg-white ${
+          className={`animate-gallery-fade h-72 sm:h-80 w-full border border-zinc-200 bg-white ${
             isSvg ? "object-contain p-2" : "object-cover"
           }`}
           priority

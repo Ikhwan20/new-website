@@ -239,7 +239,7 @@ export function RfqForm() {
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="e.g. Syarikat Kejuruteraan M&E Sdn Bhd"
-              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
             />
           </div>
 
@@ -257,7 +257,7 @@ export function RfqForm() {
               value={contactPerson}
               onChange={(e) => setContactPerson(e.target.value)}
               placeholder="Full name"
-              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
             />
           </div>
 
@@ -274,7 +274,7 @@ export function RfqForm() {
               value={roleTitle}
               onChange={(e) => setRoleTitle(e.target.value)}
               placeholder="e.g. Project Engineer / Procurement"
-              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
             />
           </div>
 
@@ -292,7 +292,7 @@ export function RfqForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com.my"
-              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
             />
           </div>
 
@@ -310,7 +310,7 @@ export function RfqForm() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+6012-XXX XXXX"
-              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-sm text-zinc-900 tabular-nums focus:border-[#0e3a40] focus:outline-none"
+              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 tabular-nums focus:border-[#0e3a40] focus:outline-none"
             />
           </div>
         </div>
@@ -339,7 +339,7 @@ export function RfqForm() {
             aria-label="Select product to add to quote schedule"
             value={selectedAdderSku}
             onChange={(e) => setSelectedAdderSku(e.target.value)}
-            className="flex-1 border border-zinc-300 bg-[#f2f4f4] px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+            className="flex-1 border border-zinc-300 bg-[#f2f4f4] px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
           >
             {PRODUCTS.map((p) => (
               <option key={p.sku} value={p.sku}>
@@ -404,7 +404,7 @@ export function RfqForm() {
                       updateQuoteItemField(item.sku, "quantity", e.target.value)
                     }
                     placeholder="e.g. 40 panels / 30 m²"
-                    className="mt-0.5 w-full border border-zinc-300 px-2.5 py-2 sm:py-1.5 font-mono text-sm sm:text-xs text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+                    className="mt-0.5 w-full border border-zinc-300 px-2.5 py-2 sm:py-1.5 font-mono text-base sm:text-xs text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
                   />
                 </div>
 
@@ -423,7 +423,7 @@ export function RfqForm() {
                       updateQuoteItemField(item.sku, "notes", e.target.value)
                     }
                     placeholder="e.g. 50mm, RAL 7035"
-                    className="mt-0.5 w-full border border-zinc-300 px-2.5 py-2 sm:py-1.5 text-sm sm:text-xs text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+                    className="mt-0.5 w-full border border-zinc-300 px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
                   />
                 </div>
 
@@ -458,7 +458,7 @@ export function RfqForm() {
               value={projectLocation}
               onChange={(e) => setProjectLocation(e.target.value)}
               placeholder="e.g. Batu Kawan Industrial Park, Pulau Pinang"
-              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
             />
           </div>
 
@@ -475,7 +475,7 @@ export function RfqForm() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Include generator kVA rating, dB(A) boundary targets, installation requirements, or tender closing date."
-              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+              className="mt-1 w-full border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
             />
           </div>
         </div>

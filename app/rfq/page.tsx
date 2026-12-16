@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { COMPANY_INFO } from "@/lib/company";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CopyAddressButton } from "@/components/copy-address-button";
 import { RfqForm } from "@/components/rfq-form";
 import {
   MailIcon,
@@ -97,14 +98,23 @@ export default function RfqPage() {
                   <p key={hrs}>{hrs}</p>
                 ))}
               </div>
-              <div className="mt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <CopyAddressButton />
                 <a
                   href={COMPANY_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block text-xs font-semibold text-[#0f766e] underline underline-offset-2"
+                  className="inline-block rounded-[2px] bg-[#0e3a40] px-3 py-2 text-xs font-semibold text-white hover:bg-[#134e4a]"
                 >
-                  Open Butterworth Location in Google Maps &rarr;
+                  Google Maps
+                </a>
+                <a
+                  href={COMPANY_INFO.wazeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-[2px] bg-[#0f766e] px-3 py-2 text-xs font-semibold text-white hover:bg-[#115e59]"
+                >
+                  Waze
                 </a>
               </div>
             </div>

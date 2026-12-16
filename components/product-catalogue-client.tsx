@@ -269,7 +269,9 @@ export function ProductCatalogueClient() {
                 {filteredProducts.map((product, idx) => (
                   <tr
                     key={product.slug}
-                    className={idx % 2 === 0 ? "bg-white" : "bg-zinc-50"}
+                    className={`transition-colors hover:bg-teal-50/50 ${
+                      idx % 2 === 0 ? "bg-white" : "bg-zinc-50"
+                    }`}
                   >
                     <td className="px-4 py-3 font-mono font-bold text-[#0e3a40] tabular-nums whitespace-nowrap">
                       {product.sku}
@@ -330,14 +332,14 @@ export function ProductCatalogueClient() {
                 <div>
                   <Link
                     href={`/products/${product.slug}`}
-                    className="relative block border-b border-zinc-200 bg-[#f2f4f4]"
+                    className="group relative block overflow-hidden border-b border-zinc-200 bg-[#f2f4f4]"
                   >
                     <Image
                       src={product.images[0].src}
                       alt={product.images[0].alt}
                       width={640}
                       height={480}
-                      className={`h-48 sm:h-56 w-full ${
+                      className={`h-48 sm:h-56 w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
                         isSvg ? "object-contain p-3" : "object-cover"
                       }`}
                     />

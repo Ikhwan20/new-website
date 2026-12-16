@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { COMPANY_INFO } from "@/lib/company";
@@ -49,16 +50,20 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     <div className="bg-white pb-24 md:pb-0">
       {/* Print-Only Corporate Spec Sheet Header */}
       <div className="hidden print:block border-b-2 border-[#0e3a40] pb-3 mb-4">
-        <div className="flex items-baseline justify-between">
-          <div>
-            <p className="text-base font-bold text-[#0e3a40]">
-              {COMPANY_INFO.name.toUpperCase()}
-            </p>
-            <p className="text-xs text-zinc-700">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <Image
+              src="/images/logo.jpg"
+              alt={COMPANY_INFO.name}
+              width={1600}
+              height={533}
+              className="h-10 w-auto object-contain"
+            />
+            <p className="text-[11px] text-zinc-700">
               SSM: {COMPANY_INFO.ssmNumber} &bull; {COMPANY_INFO.fullAddress}
             </p>
           </div>
-          <div className="text-right text-xs text-zinc-700">
+          <div className="text-right text-xs text-zinc-700 shrink-0">
             <p className="font-semibold">TECHNICAL SPECIFICATION SHEET</p>
             <p className="font-mono">SKU: {product.sku}</p>
           </div>
@@ -174,7 +179,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   {product.specifications.map((row, idx) => (
                     <tr
                       key={row.parameter}
-                      className={idx % 2 === 0 ? "bg-white" : "bg-zinc-50"}
+                      className={`transition-colors hover:bg-teal-50/40 ${
+                        idx % 2 === 0 ? "bg-white" : "bg-zinc-50"
+                      }`}
                     >
                       <td className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium text-zinc-700 align-top">
                         {row.parameter}

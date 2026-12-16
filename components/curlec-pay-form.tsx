@@ -129,7 +129,7 @@ export function CurlecPayForm() {
             value={referenceNo}
             onChange={(e) => setReferenceNo(e.target.value)}
             placeholder="e.g. INV-2026-008 or QT-2026-014"
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 font-mono text-sm text-zinc-900 uppercase focus:border-[#0e3a40] focus:outline-none"
+            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 font-mono text-base sm:text-sm text-zinc-900 uppercase focus:border-[#0e3a40] focus:outline-none"
           />
         </div>
 
@@ -153,7 +153,7 @@ export function CurlecPayForm() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0.00"
-              className="w-full rounded border border-zinc-300 py-2 pl-11 pr-3 font-mono text-sm text-zinc-900 tabular-nums focus:border-[#0e3a40] focus:outline-none"
+              className="w-full rounded border border-zinc-300 py-2 pl-11 pr-3 font-mono text-base sm:text-sm text-zinc-900 tabular-nums focus:border-[#0e3a40] focus:outline-none"
             />
           </div>
         </div>
@@ -172,7 +172,7 @@ export function CurlecPayForm() {
             value={payerName}
             onChange={(e) => setPayerName(e.target.value)}
             placeholder="Registered company or authorised payer name"
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
           />
         </div>
 
@@ -190,7 +190,7 @@ export function CurlecPayForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="accounts@company.com.my"
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
+            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-base sm:text-sm text-zinc-900 focus:border-[#0e3a40] focus:outline-none"
           />
         </div>
       </div>

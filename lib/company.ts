@@ -21,6 +21,8 @@ export const COMPANY_INFO = {
   ],
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=No.+5040,+Jalan+Assumption,+Bagan+Dalam,+12000+Butterworth,+Pulau+Pinang",
+  wazeUrl:
+    "https://waze.com/ul?q=No.%205040%2C%20Jalan%20Assumption%2C%20Bagan%20Dalam%2C%2012000%20Butterworth%2C%20Pulau%20Pinang&navigate=yes",
   serviceCoverage: [
     "Pulau Pinang (Butterworth, Perai, Bayan Lepas, Batu Kawan)",
     "Northern Corridor (Kedah, Perlis, Perak)",

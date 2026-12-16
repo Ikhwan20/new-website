@@ -15,6 +15,15 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact", match: "/contact" },
 ];
 
+const MOBILE_TRAY_LINKS = [
+  { label: "Home", href: "/", matchExact: "/" },
+  { label: "All Products", href: "/products", matchExact: "/products" },
+  { label: "Acoustics", href: "/products?category=acoustic", matchExact: "" },
+  { label: "Fabrication", href: "/products?category=fabrication", matchExact: "" },
+  { label: "Capabilities", href: "/capabilities", matchExact: "/capabilities" },
+  { label: "Contact", href: "/contact", matchExact: "/contact" },
+];
+
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
@@ -48,11 +57,11 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-zinc-300">
-      {/* Light Mineral Utility Strip */}
-      <div className="bg-[#f2f4f4] text-zinc-700 text-xs border-b border-zinc-200">
+      {/* Desktop/Tablet Utility Strip (Hidden on Mobile to save vertical height) */}
+      <div className="hidden md:block bg-[#f2f4f4] text-zinc-700 text-xs border-b border-zinc-200">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
-          <div className="flex w-full md:w-auto items-center justify-between md:justify-start gap-3 sm:gap-4">
-            <span className="hidden md:inline font-mono text-[11px] tracking-wide text-zinc-600">
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-[11px] tracking-wide text-zinc-600">
               SSM: {COMPANY_INFO.ssmNumber} &bull; BUTTERWORTH, PENANG
             </span>
             <a
@@ -69,8 +78,7 @@ export function SiteHeader() {
               className="inline-flex items-center gap-1.5 font-semibold text-[#0f766e] hover:underline transition-colors"
             >
               <MessageIcon className="h-3.5 w-3.5" />
-              <span>WhatsApp</span>
-              <span className="hidden sm:inline">Engineering</span>
+              <span>WhatsApp Engineering</span>
             </a>
           </div>
           {/* <div className="flex items-center gap-4">
@@ -85,7 +93,7 @@ export function SiteHeader() {
       </div>
 
       {/* Main White Navigation Row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:py-3.5 sm:px-6">
         <Link
           href="/"
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f766e]"
@@ -140,25 +148,62 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="rounded-[2px] border border-zinc-300 p-2 text-zinc-700 hover:bg-zinc-100"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100"
           >
-            {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+            {mobileOpen ? (
+              <>
+                <CloseIcon className="h-4 w-4" />
+                <span>Close</span>
+              </>
+            ) : (
+              <>
+                <MenuIcon className="h-4 w-4" />
+                <span>Menu</span>
+              </>
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Always-Visible Horizontal Scrollable Quick-Nav Tray (Mobile & Tablet) */}
+      <nav
+        aria-label="Quick mobile navigation"
+        className="border-t border-zinc-200 bg-[#f2f4f4] lg:hidden"
+      >
+        <div className="flex items-center gap-1 overflow-x-auto px-3 py-1.5 no-scrollbar">
+          {MOBILE_TRAY_LINKS.map((item) => {
+            const isActive = item.matchExact
+              ? pathname === item.matchExact
+              : false;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`shrink-0 rounded-[2px] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  isActive
+                    ? "bg-[#0e3a40] text-white"
+                    : "text-zinc-800 hover:bg-zinc-200/80"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* Collapsible Full Menu Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-zinc-200 bg-[#f2f4f4] px-4 py-3 lg:hidden"
+          className="border-t border-zinc-300 bg-white px-4 py-3 lg:hidden"
         >
           <ul className="space-y-1">
             <li>
               <Link
                 href="/products"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-[2px] px-3 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-200"
+                className="block rounded-[2px] px-3 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-100"
               >
                 All Products Catalogue
               </Link>
@@ -168,22 +213,31 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-[2px] px-3 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-200"
+                  className="block rounded-[2px] px-3 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-100"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/pay"
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-[2px] px-3 py-2.5 text-sm font-semibold text-[#b45309] hover:bg-zinc-200"
+            <li className="border-t border-zinc-200 pt-2 mt-2 grid grid-cols-2 gap-2">
+              <a
+                href={COMPANY_INFO.phoneHref}
+                className="inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-zinc-300 bg-[#f2f4f4] px-3 py-2.5 text-xs font-semibold text-[#0e3a40] tabular-nums"
               >
-                Invoice / Quotation Settlement (Curlec)
-              </Link>
+                <PhoneIcon className="h-3.5 w-3.5" />
+                <span>Call Office</span>
+              </a>
+              <a
+                href={COMPANY_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-[2px] bg-[#15803d] px-3 py-2.5 text-xs font-semibold text-white"
+              >
+                <MessageIcon className="h-3.5 w-3.5" />
+                <span>WhatsApp</span>
+              </a>
             </li>
-            <li className="pt-2">
+            <li className="pt-1">
               <Link
                 href="/rfq"
                 onClick={() => setMobileOpen(false)}

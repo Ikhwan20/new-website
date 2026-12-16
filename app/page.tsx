@@ -34,30 +34,24 @@ const APPLICATION_MATRIX = [
   },
 ];
 
-const DELIVERY_WORKFLOW = [
+const TRACK_RECORD = [
   {
-    step: "STEP 01",
-    title: "Spec & Site Review",
-    detail:
-      "Review acoustic dB(A) or NRC targets, site measurements, and M&E tender drawings.",
+    ref: "REF-01 [Sample]",
+    location: "Perai Industrial Estate, Penang",
+    scope: "500 kVA Standby Generator Acoustic Enclosure & Intake Weather Louvres",
+    outcome: "[~28 dB(A)] @ 1 m",
   },
   {
-    step: "STEP 02",
-    title: "CAD Shop Drawing",
-    detail:
-      "Prepare panel layouts, louvre sizing, and structural mounting details for approval.",
+    ref: "REF-02 [Sample]",
+    location: "Batu Kawan Industrial Park, Penang",
+    scope: "Perforated Steel Acoustic Wall Panels (50mm) for Compressor Bay",
+    outcome: "NRC [0.90]",
   },
   {
-    step: "STEP 03",
-    title: "Butterworth Fabrication",
-    detail:
-      "CNC punching, bending, welding, mineral wool assembly, and epoxy powder coating.",
-  },
-  {
-    step: "STEP 04",
-    title: "Delivery & Fit-Out",
-    detail:
-      "On-site installation across the Northern Corridor or coordinated Peninsular delivery.",
+    ref: "REF-03 [Sample]",
+    location: "Kulim Hi-Tech Park, Kedah",
+    scope: "Suspended Dual-Face Acoustic Ceiling Baffle Array for High-Bay Floor",
+    outcome: "Class 0 Core",
   },
 ];
 
@@ -80,37 +74,37 @@ export default function HomePage() {
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="py-10 sm:py-14 lg:py-20 max-w-2xl">
-            <div className="border-l-4 border-[#b45309] pl-3.5 sm:pl-4">
+          <div className="py-7 sm:py-12 lg:py-20 max-w-2xl">
+            <div className="animate-hero-1 border-l-4 border-[#b45309] pl-3.5 sm:pl-4">
               <p className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#5eead4]">
                 Butterworth, Pulau Pinang &bull; SSM {COMPANY_INFO.ssmNumber}
               </p>
-              <h1 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-[42px] lg:leading-[1.1]">
+              <h1 className="mt-1.5 sm:mt-2 text-2xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-[42px] lg:leading-[1.1]">
                 {COMPANY_INFO.name}: Acoustic Systems &amp; Industrial Fabrication
               </h1>
             </div>
 
-            <p className="mt-4 sm:mt-5 text-sm sm:text-base leading-relaxed text-zinc-100">
+            <p className="animate-hero-2 mt-3 sm:mt-5 text-sm sm:text-base leading-relaxed text-zinc-100">
               An engineering-driven manufacturer in Butterworth, Penang
               delivering practical noise control systems, custom steel
               fabrications, and mechanical solutions for industrial plants,
               M&amp;E contractors, and commercial facilities across Malaysia.
             </p>
 
-            <div className="mt-6 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+            <div className="animate-hero-3 mt-5 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
               <Link
                 href="/products?category=acoustic"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] bg-[#0f766e] px-5 py-3 text-sm font-semibold text-white hover:bg-[#115e59] transition-colors"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] bg-[#0f766e] px-5 py-3 text-sm font-semibold text-white hover:bg-[#115e59] active:scale-[0.98] transition-all duration-150"
               >
                 <span>Acoustic Products</span>
-                <ArrowRightIcon className="h-4 w-4" />
+                <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/products?category=fabrication"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-zinc-200 bg-white px-5 py-3 text-sm font-semibold text-[#0e3a40] hover:bg-zinc-100 transition-colors"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-zinc-200 bg-white px-5 py-3 text-sm font-semibold text-[#0e3a40] hover:bg-zinc-100 active:scale-[0.98] transition-all duration-150"
               >
                 <span>Industrial Fabrication</span>
-                <ArrowRightIcon className="h-4 w-4" />
+                <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
               </Link>
             </div>
 
@@ -234,10 +228,10 @@ export default function HomePage() {
                 <div className="mt-5">
                   <Link
                     href="/products?category=acoustic"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#0f766e] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#115e59] transition-colors"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#0f766e] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#115e59] active:scale-[0.98] transition-all duration-150"
                   >
                     <span>Explore Acoustic Products</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>
@@ -269,10 +263,10 @@ export default function HomePage() {
                 <div className="mt-5">
                   <Link
                     href="/products?category=fabrication"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#0e3a40] bg-white px-4 py-2.5 text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100 transition-colors"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#0e3a40] bg-white px-4 py-2.5 text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100 active:scale-[0.98] transition-all duration-150"
                   >
                     <span>Explore Fabrication Line</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>
@@ -327,14 +321,14 @@ export default function HomePage() {
               {/* Photo Column */}
               <Link
                 href={`/products/${product.slug}`}
-                className="relative block shrink-0 bg-[#f2f4f4] sm:w-56 md:w-64 border-b border-zinc-200 sm:border-b-0 sm:border-r"
+                className="group relative block overflow-hidden shrink-0 bg-[#f2f4f4] sm:w-56 md:w-64 border-b border-zinc-200 sm:border-b-0 sm:border-r"
               >
                 <Image
                   src={product.images[0].src}
                   alt={product.images[0].alt}
                   width={640}
                   height={480}
-                  className="h-44 w-full object-cover sm:h-full"
+                  className="h-44 w-full object-cover sm:h-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
                 <span className="absolute left-0 top-0 bg-[#0e3a40] px-2.5 py-1 font-mono text-[11px] font-semibold text-white tabular-nums">
                   {product.sku}
@@ -455,7 +449,7 @@ export default function HomePage() {
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0e3a40] group-hover:text-[#0f766e]">
                   <span>Filter Matching Products</span>
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                 </span>
               </Link>
             ))}
@@ -463,45 +457,77 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. 4-Step Order & Delivery Workflow + Coverage Strip */}
+      {/* 4. Representative Project Track Record (Option B) + Coverage Strip */}
       <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:py-14">
         <div className="flex flex-col gap-2 sm:gap-3 border-b-2 border-[#0e3a40] pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#0f766e]">
-              Order &amp; Delivery Workflow
+              Project Track Record
             </p>
             <h2 className="mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl">
-              How Projects Move from Spec to Site
+              Representative Acoustic &amp; Fabrication Scopes
             </h2>
           </div>
           <Link
             href="/capabilities"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0e3a40] hover:text-[#0f766e] hover:underline"
           >
-            <span>Full Capabilities &amp; Track Record</span>
+            <span>View Capabilities &amp; Workflow</span>
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-px border border-zinc-300 bg-zinc-300 sm:grid-cols-2 lg:grid-cols-4">
-          {DELIVERY_WORKFLOW.map((item) => (
-            <div
-              key={item.step}
-              className="flex flex-col justify-between bg-white p-4 sm:p-5"
-            >
-              <div>
-                <span className="font-mono text-xs font-bold tracking-wider text-[#b45309]">
-                  {item.step}
+        {/* Mobile Stacked Track Record Cards (<640px) */}
+        <div className="mt-6 divide-y divide-zinc-300 border border-zinc-300 bg-white sm:hidden">
+          {TRACK_RECORD.map((row) => (
+            <div key={row.ref} className="p-4 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-bold text-[#b45309]">
+                  {row.ref}
                 </span>
-                <h3 className="mt-1.5 text-base font-bold text-zinc-900">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-zinc-600">
-                  {item.detail}
-                </p>
+                <span className="border border-zinc-300 bg-[#f2f4f4] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0e3a40] tabular-nums">
+                  {row.outcome}
+                </span>
               </div>
+              <p className="text-sm font-bold text-zinc-900">{row.location}</p>
+              <p className="text-xs leading-relaxed text-zinc-600">{row.scope}</p>
             </div>
           ))}
+        </div>
+
+        {/* Desktop/Tablet Hairline Table (>=640px) */}
+        <div className="mt-6 hidden sm:block overflow-hidden border border-zinc-300 bg-white">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="border-b border-zinc-300 bg-[#f2f4f4] text-xs uppercase tracking-wider text-[#0e3a40]">
+              <tr>
+                <th className="px-4 py-3 font-bold">Ref</th>
+                <th className="px-4 py-3 font-bold">Site Location</th>
+                <th className="px-4 py-3 font-bold">System &amp; Fabrication Scope</th>
+                <th className="px-4 py-3 font-bold text-right">Target Result</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-200">
+              {TRACK_RECORD.map((row, idx) => (
+                <tr
+                  key={row.ref}
+                  className={`transition-colors hover:bg-teal-50/50 ${
+                    idx % 2 === 0 ? "bg-white" : "bg-zinc-50"
+                  }`}
+                >
+                  <td className="px-4 py-3.5 font-mono text-xs font-bold text-[#b45309] whitespace-nowrap">
+                    {row.ref}
+                  </td>
+                  <td className="px-4 py-3.5 font-semibold text-zinc-900">
+                    {row.location}
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-700">{row.scope}</td>
+                  <td className="px-4 py-3.5 text-right font-mono text-xs font-bold text-[#0e3a40] tabular-nums whitespace-nowrap">
+                    {row.outcome}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         <div className="border-x border-b border-zinc-300 bg-[#f2f4f4] px-4 py-3.5 sm:px-5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between text-xs">
