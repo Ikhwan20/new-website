@@ -27,7 +27,7 @@ export function FloatingContact() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with North Engineering Works"
-        title="WhatsApp Engineering"
+        title="WhatsApp"
         className="group relative flex h-11 items-center justify-center gap-2 rounded-[2px] border border-emerald-800 bg-[#15803d] px-3 text-white shadow-md hover:bg-emerald-800 active:scale-[0.97] transition-all duration-150"
       >
         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">

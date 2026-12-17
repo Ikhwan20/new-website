@@ -2,15 +2,14 @@
 
 :root {
   --bg-page: #ffffff;
-  --bg-surface: #f2f4f4;
-  --border-subtle: #d4d4d8;
+  --bg-surface: #f5f6f7;
+  --border-subtle: #e4e4e7;
   --text-primary: #18181b;
   --text-secondary: #52525b;
   --brand-petrol: #0e3a40;
   --brand-petrol-deep: #09282c;
   --action-primary: #0f766e;
   --action-hover: #115e59;
-  --accent-copper: #b45309;
   --teal-highlight: #5eead4;
   --status-success: #15803d;
 }

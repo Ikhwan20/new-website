@@ -5,7 +5,7 @@ import { BrandLogo } from "./brand-logo";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-[#b45309] bg-[#09282c] text-zinc-200">
+    <footer className="border-t border-teal-950 bg-[#09282c] text-zinc-200">
       <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12">
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {/* Column 1: Corporate Identity */}
@@ -67,7 +67,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/pay"
-                  className="text-[#fbbf24] hover:text-white hover:underline"
+                  className="text-teal-200 hover:text-white hover:underline"
                 >
                   Invoice / Quotation Settlement (Curlec)
                 </Link>

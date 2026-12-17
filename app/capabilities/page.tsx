@@ -161,27 +161,27 @@ export default function CapabilitiesPage() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm text-zinc-700">
                 <li className="flex items-start gap-2">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                   <span>
                     Modular perforated steel &amp; fabric-wrapped acoustic wall
                     panels
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                   <span>
                     Acoustic weather louvres (150mm / 300mm) for generator &amp;
                     AHU rooms
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                   <span>
                     Suspended acoustic ceiling baffles for high-bay factories
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                   <span>
                     Rectangular &amp; circular duct silencers and splitter
                     attenuators
@@ -190,33 +190,33 @@ export default function CapabilitiesPage() {
               </ul>
             </div>
 
-            <div className="border border-zinc-300 bg-white p-6">
+            <div className="rounded-[2px] border border-zinc-200 bg-white p-6">
               <h3 className="text-base font-bold text-[#0e3a40]">
                 Industrial Metal Fabrication
               </h3>
               <ul className="mt-3 space-y-2 text-sm text-zinc-700">
                 <li className="flex items-start gap-2">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                   <span>
                     Sheet metal shearing, CNC punching, and press brake bending
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                   <span>
                     MIG / TIG structural welding (Mild Steel, GI, Aluminium,
                     Stainless Steel)
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                   <span>
                     Custom generator canopies, compressor housings, and steel
                     skids
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                   <span>
                     Epoxy powder coating and industrial marine-grade paint
                     finishing
@@ -234,9 +234,12 @@ export default function CapabilitiesPage() {
           <h2 className="text-xl font-bold text-zinc-900">
             Project Delivery Workflow
           </h2>
-          <div className="mt-5 grid grid-cols-1 gap-px border border-zinc-300 bg-zinc-300 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {WORKFLOW_STEPS.map((item) => (
-              <div key={item.step} className="bg-white p-5">
+              <div
+                key={item.step}
+                className="rounded-[2px] border border-zinc-200 bg-white p-6"
+              >
                 <span className="font-mono text-xs font-bold text-[#0f766e]">
                   STEP {item.step}
                 </span>
@@ -261,30 +264,30 @@ export default function CapabilitiesPage() {
               Replace with client-approved project references prior to launch
             </span>
           </div>
-          <div className="mt-3 overflow-x-auto border border-zinc-300">
+          <div className="mt-4 overflow-x-auto border-t border-zinc-200">
             <table className="min-w-[640px] w-full border-collapse text-left text-sm">
-              <thead className="border-b border-zinc-300 bg-[#f2f4f4] text-xs uppercase tracking-wider text-[#0e3a40]">
+              <thead className="border-b border-zinc-200 text-xs uppercase tracking-wider text-zinc-500">
                 <tr>
-                  <th className="px-4 py-3 font-bold">Ref</th>
-                  <th className="px-4 py-3 font-bold">Location</th>
-                  <th className="px-4 py-3 font-bold">Engineering Scope</th>
-                  <th className="px-4 py-3 font-bold">Target Result</th>
+                  <th className="py-3.5 pr-4 font-semibold">Ref</th>
+                  <th className="py-3.5 px-4 font-semibold">Location</th>
+                  <th className="py-3.5 px-4 font-semibold">Engineering Scope</th>
+                  <th className="py-3.5 pl-4 font-semibold text-right">Target Result</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-200">
-                {SAMPLE_TRACK_RECORD.map((row, idx) => (
+                {SAMPLE_TRACK_RECORD.map((row) => (
                   <tr
                     key={row.ref}
-                    className={idx % 2 === 0 ? "bg-white" : "bg-zinc-50"}
+                    className="transition-colors hover:bg-zinc-50"
                   >
-                    <td className="px-4 py-3 font-mono text-xs font-semibold text-[#0e3a40] whitespace-nowrap">
+                    <td className="py-4 pr-4 font-mono text-xs font-semibold text-zinc-500 whitespace-nowrap">
                       {row.ref}
                     </td>
-                    <td className="px-4 py-3 font-medium text-zinc-900">
+                    <td className="py-4 px-4 font-medium text-zinc-900">
                       {row.location}
                     </td>
-                    <td className="px-4 py-3 text-zinc-700">{row.scope}</td>
-                    <td className="px-4 py-3 font-mono text-xs font-semibold text-zinc-900 tabular-nums whitespace-nowrap">
+                    <td className="py-4 px-4 text-zinc-600">{row.scope}</td>
+                    <td className="py-4 pl-4 text-right font-mono text-xs font-semibold text-[#0e3a40] tabular-nums whitespace-nowrap">
                       {row.outcome}
                     </td>
                   </tr>

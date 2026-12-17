@@ -10,7 +10,6 @@ import {
   type ProductCategory,
 } from "@/lib/products";
 import { AddToQuoteButton } from "./add-to-quote-button";
-import { FileDownIcon } from "./icons";
 
 const CATEGORIES: { value: "all" | ProductCategory; label: string }[] = [
   { value: "all", label: "All Products" },
@@ -321,72 +320,48 @@ export function ProductCatalogueClient() {
             </table>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {filteredProducts.map((product) => {
               const isSvg = product.images[0].src.endsWith(".svg");
               return (
               <article
                 key={product.slug}
-                className="flex flex-col justify-between border border-zinc-300 bg-white overflow-hidden"
+                className="flex flex-col justify-between rounded-[2px] border border-zinc-200 bg-white overflow-hidden"
               >
                 <div>
                   <Link
                     href={`/products/${product.slug}`}
-                    className="group relative block overflow-hidden border-b border-zinc-200 bg-[#f2f4f4]"
+                    className="group block overflow-hidden border-b border-zinc-100 bg-[#f5f6f7]"
                   >
                     <Image
                       src={product.images[0].src}
                       alt={product.images[0].alt}
                       width={640}
                       height={480}
-                      className={`h-48 sm:h-56 w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
+                      className={`h-52 sm:h-56 w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
                         isSvg ? "object-contain p-3" : "object-cover"
                       }`}
                     />
-                    <span className="absolute left-0 top-0 bg-[#0e3a40] px-2.5 py-1 font-mono text-[11px] font-semibold text-white tabular-nums">
-                      SKU: {product.sku}
-                    </span>
                   </Link>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="bg-[#f2f4f4] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#0e3a40]">
-                        {product.categoryLabel}
-                      </span>
-                      <div className="flex items-center gap-1.5">
-                        <a
-                          href={product.datasheetPath}
-                          download
-                          title={`Download ${product.sku} PDF Spec Sheet`}
-                          className="inline-flex items-center gap-1 border border-zinc-300 bg-[#f2f4f4] px-2 py-1 text-[11px] font-semibold text-zinc-700 hover:border-zinc-500 hover:bg-zinc-200"
-                        >
-                          <FileDownIcon className="h-3 w-3" />
-                          <span>PDF</span>
-                        </a>
-                        <AddToQuoteButton
-                          sku={product.sku}
-                          name={product.name}
-                          variant="compact"
-                        />
-                      </div>
-                    </div>
-                    <h2 className="mt-2.5 text-lg font-bold leading-snug text-zinc-900">
+                  <div className="p-6">
+                    <p className="font-mono text-[11px] font-medium text-zinc-500 tabular-nums">
+                      {product.sku} &bull; {product.categoryLabel}
+                    </p>
+                    <h2 className="mt-1.5 text-lg font-bold leading-snug text-zinc-900">
                       <Link
                         href={`/products/${product.slug}`}
-                        className="hover:text-[#0e3a40] hover:underline"
+                        className="hover:text-[#0f766e] hover:underline"
                       >
                         {product.name}
                       </Link>
                     </h2>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-600">
-                      {product.shortSummary}
-                    </p>
-                    <dl className="mt-4 space-y-1.5 border-t border-zinc-200 pt-3 text-xs">
+                    <dl className="mt-4 divide-y divide-zinc-100 text-xs">
                       {product.keySpecs.map((spec) => (
                         <div
                           key={spec.label}
-                          className="flex justify-between gap-2"
+                          className="flex justify-between gap-2 py-2"
                         >
-                          <dt className="text-zinc-600">{spec.label}</dt>
+                          <dt className="text-zinc-500">{spec.label}</dt>
                           <dd className="font-mono font-semibold text-zinc-900 text-right tabular-nums">
                             {spec.value}
                           </dd>
@@ -396,18 +371,18 @@ export function ProductCatalogueClient() {
                   </div>
                 </div>
 
-                <div className="border-t border-zinc-200 bg-[#f2f4f4] p-3.5 grid grid-cols-2 gap-2.5">
+                <div className="px-6 pb-6 pt-1 flex items-center justify-between gap-3">
                   <Link
                     href={`/products/${product.slug}`}
-                    className="border border-zinc-400 bg-white px-3 py-2.5 text-center text-xs font-semibold text-[#0e3a40] hover:bg-zinc-100"
+                    className="text-xs font-semibold text-[#0e3a40] hover:text-[#0f766e] hover:underline"
                   >
-                    View Specs
+                    View Specs &amp; PDF &rarr;
                   </Link>
                   <Link
                     href={`/rfq?product=${encodeURIComponent(
                       product.name
                     )}&sku=${encodeURIComponent(product.sku)}`}
-                    className="bg-[#0f766e] px-3 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#115e59]"
+                    className="rounded-[2px] bg-[#0f766e] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115e59] active:scale-[0.98] transition-all duration-150"
                   >
                     Enquire
                   </Link>

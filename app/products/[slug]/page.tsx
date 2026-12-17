@@ -119,7 +119,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <ul className="mt-3 space-y-2 text-sm text-zinc-700">
                   {product.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0f766e]" />
                       <span>{item}</span>
                     </li>
                   ))}

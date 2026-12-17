@@ -78,7 +78,7 @@ export function SiteHeader() {
               className="inline-flex items-center gap-1.5 font-semibold text-[#0f766e] hover:underline transition-colors"
             >
               <MessageIcon className="h-3.5 w-3.5" />
-              <span>WhatsApp Engineering</span>
+              <span>WhatsApp</span>
             </a>
           </div>
           {/* <div className="flex items-center gap-4">

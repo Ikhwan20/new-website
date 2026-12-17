@@ -71,7 +71,7 @@ export default function ContactPage() {
                   <MessageIcon className="h-4 w-4 text-emerald-700" />
                   <div>
                     <span className="block text-xs font-normal text-emerald-800">
-                      WhatsApp Engineering / Site Team
+                      WhatsApp / Site Team
                     </span>
                     <span className="tabular-nums">
                       {COMPANY_INFO.whatsappDisplay}
